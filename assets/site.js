@@ -43,9 +43,21 @@
     var button = form.querySelector("button");
     button.disabled = true;
     msg.textContent = "Sending...";
+    if (data.website) {
+      location.href = form.getAttribute("data-thanks");
+      return;
+    }
+    delete data.website;
+    data._subject =
+      "American Dirt quote request: " + (data.service || "Site work");
+    data._template = "table";
+    data._captcha = "false";
     fetch(form.action, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
       body: JSON.stringify(data),
     })
       .then(function (r) {
