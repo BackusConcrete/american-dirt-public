@@ -962,3 +962,14 @@ section.ask {
 .sisters a{display:flex;align-items:center;justify-content:center;width:220px;height:100px;padding:10px 16px;background:#fff}
 .sisters a:hover{outline:4px solid #f07622}
 .sisters img{max-width:100%;max-height:80px;width:auto;height:auto;margin:0;padding:0;background:none}
+
+/* header film, music button, American owned line */
+.filmbar{position:absolute;right:clamp(16px,3vw,44px);bottom:22px;z-index:4;display:flex;gap:10px}
+.filmbar button{min-height:44px;padding:0 16px;border:2px solid var(--w);background:rgba(0,0,0,.72);color:var(--w);font:600 .92rem/1 Montserrat,Arial,sans-serif;cursor:pointer}
+.filmbar button:hover{background:var(--o);border-color:var(--o);color:var(--k)}
+.filmbar button[data-music][aria-pressed=true]{background:var(--o);border-color:var(--o);color:var(--k)}
+.usa{font:400 clamp(1.15rem,1.7vw,1.5rem)/1.2 inherit;color:var(--o);margin:0 0 20px}
+.usa{font-size:clamp(1.05rem,1.6vw,1.35rem);font-weight:700;margin:0 0 22px}
+.hero .what{margin-bottom:12px}
+@media (max-width:900px){.filmbar{right:14px;bottom:auto;top:12px}}
+@media (min-width:901px){.filmbar{bottom:78px}}
