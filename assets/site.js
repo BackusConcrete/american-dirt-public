@@ -74,7 +74,7 @@
       .catch(function () {
         button.disabled = false;
         msg.textContent =
-          "That did not go through. Please call our office at (888) 808-DIRT and we will take care of you.";
+          "That did not go through. Please call our office at 888.808.DIRT and we will take care of you.";
       });
   });
 })();
