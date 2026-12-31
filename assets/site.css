@@ -973,3 +973,15 @@ section.ask {
 .hero .what{margin-bottom:12px}
 @media (max-width:900px){.filmbar{right:14px;bottom:auto;top:12px}}
 @media (min-width:901px){.filmbar{bottom:78px}}
+
+/* the camera keeps pushing in: slowly on its own, and further as the page scrolls */
+@media (prefers-reduced-motion: no-preference) {
+  .hero .film img { animation: drift 18s cubic-bezier(.2, .6, .3, 1) both; }
+  @keyframes drift { from { scale: 1; } to { scale: 1.1; } }
+  @supports (animation-timeline: scroll()) {
+    .hero .film { animation: push linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+    .hero .film img { animation: drift 18s cubic-bezier(.2, .6, .3, 1) both; }
+    @keyframes push { to { transform: scale(1.3); } }
+  }
+}
+.hero { overflow: hidden; } .hero .film::after { background: linear-gradient(0deg, rgba(0,0,0,.9) 4%, rgba(0,0,0,.6) 46%, rgba(0,0,0,.08) 84%); }
