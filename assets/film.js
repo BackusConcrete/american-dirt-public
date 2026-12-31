@@ -1,8 +1,9 @@
 // Header film and music. Browsers only allow sound after a tap, so the music starts from its button.
 (function () {
   var send = function (n) {
-    if (window.dataLayer)
-      window.dataLayer.push({ event: n, page_path: location.pathname });
+    var p = { page_path: location.pathname };
+    if (typeof window.gtag === "function") window.gtag("event", n, p);
+    else if (window.dataLayer) window.dataLayer.push(Object.assign({ event: n }, p));
   };
   var film = document.querySelector("video[data-film]");
   var hero = document.querySelector(".hero");
