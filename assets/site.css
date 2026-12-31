@@ -1062,3 +1062,51 @@ section.ask {
     height: 76vw;
   }
 }
+
+/* careers */
+#jobs,
+#apply {
+  scroll-margin-top: calc(var(--bar) + 20px);
+}
+.pagehead .under {
+  margin: 16px 0 22px;
+  max-width: 44ch;
+  font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+}
+.pagehead .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.pagehead .btn-line {
+  color: var(--w);
+  border-color: var(--w);
+}
+.quote.apply {
+  border: 6px solid var(--k);
+  padding: clamp(20px, 2.6vw, 38px);
+  align-content: start;
+}
+.quote h2,
+.quote .full {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.golist.flat li {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 6px clamp(20px, 4vw, 64px);
+  align-items: center;
+  padding: 18px 0;
+}
+@media (max-width: 760px) {
+  .golist.flat li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .quote.apply {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.pagehead:has(.under) .wrap {
+  padding-top: 110px;
+}

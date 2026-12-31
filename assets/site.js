@@ -30,10 +30,11 @@
   if (!form) return;
   var msg = form.querySelector(".form-msg");
   var started = false;
+  var job = form.getAttribute("data-form") === "application";
   form.addEventListener("input", function () {
     if (!started) {
       started = true;
-      send("form_start", { form_id: "quote" });
+      send("form_start", { form_id: job ? "application" : "quote" });
     }
   });
   form.addEventListener("submit", function (e) {
@@ -48,8 +49,9 @@
       return;
     }
     delete data.website;
-    data._subject =
-      "American Dirt quote request: " + (data.service || "Site work");
+    data._subject = job
+      ? "American Dirt job application: " + data.position
+      : "American Dirt quote request: " + (data.service || "Site work");
     data._template = "table";
     data._captcha = "false";
     fetch(form.action, {
@@ -65,10 +67,12 @@
         return r.json();
       })
       .then(function () {
-        send("generate_lead", {
-          form_id: "quote",
-          service: data.service || "unspecified",
-        });
+        if (job) send("job_application", { form_id: "application", position: data.position });
+        else
+          send("generate_lead", {
+            form_id: "quote",
+            service: data.service || "unspecified",
+          });
         location.href = form.getAttribute("data-thanks");
       })
       .catch(function () {
