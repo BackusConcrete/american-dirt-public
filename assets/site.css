@@ -1110,3 +1110,76 @@ section.ask {
 .pagehead:has(.under) .wrap {
   padding-top: 110px;
 }
+
+/* == flag == */
+/* the serve section, set in Caslon, the type the Declaration of Independence was first printed in */
+@font-face{font-family:"Libre Caslon Text";src:url(fonts/libre-caslon.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Libre Caslon Text";src:url(fonts/libre-caslon-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+.proud .remember{margin-top:22px;max-width:24ch;font:400 clamp(1.55rem,2.5vw,2.6rem)/1.3 "Libre Caslon Text",Georgia,serif}
+.proud blockquote{margin:34px 0 0;padding:26px 0 0;border:0;border-top:1px solid rgba(255,255,255,.38);max-width:52ch}
+.proud blockquote p{margin:0;max-width:none;font:italic 400 clamp(1.12rem,1.45vw,1.42rem)/1.6 "Libre Caslon Text",Georgia,serif}
+.proud cite{display:block;margin-top:12px;font:400 1rem/1.5 "Libre Caslon Text",Georgia,serif;color:var(--o)}
+/* the flag inside each footer */
+.foot{padding-bottom:0}
+.foot .glory{margin-top:clamp(30px,4vw,64px)}
+.foot .glory .glory-stage img{display:block;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;background:none;border:0}
+.foot .glory p{max-width:none}
+.foot-end{padding-bottom:46px}
+
+/* the American flag at the bottom of every page */
+.glory{position:relative;overflow:hidden;background:#000;color:#fff;--beat:0;text-align:center}
+.glory-stage{position:relative;height:clamp(300px,47vw,860px);overflow:hidden;isolation:isolate;touch-action:pan-y}
+.glory-stage>*{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0}
+.glory-sky{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 34%);mask-image:linear-gradient(180deg,transparent 0,#000 34%);object-fit:cover;object-position:62% 100%;transform:scale(calc(1.03 + var(--beat)*.03));transform-origin:68% 88%;filter:brightness(calc(1 + var(--beat)*.35))}
+.glory-flag{object-fit:contain;object-position:50% 100%}
+.glory canvas{display:block;pointer-events:none}
+.glory.ready .glory-flag,.glory.live .glory-flag{visibility:hidden}
+/* dark until the jets come over */
+.glory.ready.live:not(.lit) .glory-sky{filter:brightness(0)}
+.glory.live .glory-sky{transition:filter .7s ease-out}
+.glory.done .glory-sky{transition:none}
+.glory-stage.shake{animation:shake .24s linear}
+@keyframes shake{0%{transform:none}20%{transform:translate(-6px,4px)}45%{transform:translate(5px,-4px)}70%{transform:translate(-3px,2px)}100%{transform:none}}
+.glory-words{position:relative;z-index:2;margin-top:clamp(-64px,-3.6vw,-14px);padding:0 var(--pad) clamp(34px,4vw,60px)}
+.glory-big{margin:0;color:#fff;font:400 clamp(2.3rem,7.15vw,9rem)/1.04 var(--head);text-transform:uppercase;letter-spacing:0;white-space:nowrap;max-width:none}
+.glory-big span{display:inline-block}
+.glory.live .glory-big span{opacity:0;transform:scale(1.7)}
+.glory.live .glory-big span.in{opacity:1;transform:none;transition:transform .17s cubic-bezier(.2,.9,.3,1.15),opacity .08s}
+.glory-line{margin:14px auto 0;max-width:none;color:#fff;font:400 clamp(1.12rem,1.75vw,1.8rem)/1.45 "Libre Caslon Text",Georgia,serif}
+.glory.live .glory-line,.glory.live .glory-bar{opacity:0;transition:opacity .5s}
+.glory.done .glory-line,.glory.done .glory-bar{opacity:1}
+.glory-bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+.glory-bar button{min-height:52px;padding:0 24px;border:2px solid #fff;border-radius:0;background:#000;color:#fff;font:400 1.15rem/1 var(--head);cursor:pointer}
+.glory-bar [data-loud]{background:var(--o);border-color:var(--o);color:#000}
+.glory-bar button:hover,.glory-bar button:focus-visible{background:#fff;border-color:#fff;color:#000}
+.glory:not(.live) .glory-bar{display:none}
+@media (max-width:760px){.glory-stage{height:96vw}.glory-sky{object-position:70% 100%}.glory-big{font-size:21vw;white-space:normal;line-height:1.03}.glory-big span:first-child,.glory-big span:last-child{display:block;font-size:24vw}.glory-words{margin-top:-9vw}}
+@media (prefers-reduced-motion:reduce){.glory-stage.shake{animation:none}.glory *{transition:none!important}}
+
+/* Northwest Arkansas, up front on the home page */
+.nwa-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:40px clamp(30px,5vw,90px);align-items:center}
+.nwa h3{margin:34px 0 0;color:var(--o)}
+.nwa .nwa-text>p{margin:14px 0 0;max-width:56ch}
+.nwa .towns{margin:14px 0 4px;gap:4px 26px}
+.nwa .towns a{font-size:clamp(1.7rem,2.5vw,2.5rem);border-bottom-width:4px}
+.nwa .btn{margin-top:18px}
+.nwa-map{display:block;width:100%;height:auto;max-height:920px;overflow:visible}
+.nwa-map a{text-decoration:none}
+.i49{fill:none;stroke:#000;stroke-width:13;stroke-linecap:butt}
+.i49-line{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:13 10}
+.main-towns text{font:400 33px/1 var(--head);fill:#000;paint-order:stroke;stroke:#f07622;stroke-width:7px;stroke-linejoin:round}
+.main-towns circle{fill:#fff;stroke:#000;stroke-width:5}
+.main-towns a:hover text,.main-towns a:focus-visible text{fill:#fff;stroke:#000}
+.small-towns text{font:600 16px/1 Montserrat,Arial,sans-serif;fill:#000}
+.small-towns circle{fill:#000}
+.county text{font:400 25px/1 var(--head);fill:#000;opacity:.62}
+.yard path{fill:#000;stroke:#fff;stroke-width:3}
+.yard circle{fill:#fff}
+.yard text{font:700 18px/1 Montserrat,Arial,sans-serif;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:6px;stroke-linejoin:round;letter-spacing:.4px}
+@media (max-width:900px){.nwa-in{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){.small-towns text{display:none}.small-towns circle{opacity:.45}.main-towns text{font-size:38px}.yard text{font-size:27px}.county text{font-size:28px}}
+/* the serve section with the tribute beside it */
+.proud .proud-text{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:10px clamp(30px,5vw,90px);align-items:start;padding-bottom:clamp(60px,7vw,120px)}
+.proud .proud-text>div>p:first-child{margin-top:8px}
+@media (max-width:900px){.proud .proud-text{grid-template-columns:minmax(0,1fr)}}
+/* == end flag == */
